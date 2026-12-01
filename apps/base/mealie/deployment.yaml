@@ -21,7 +21,7 @@ spec:
         - name: mealie
           image: ghcr.io/mealie-recipes/mealie:v3.31.0
           ports:
-            - containerPort: 9097
+            - containerPort: 9000
 
           environment:
             # Set Backend ENV Variables Here
