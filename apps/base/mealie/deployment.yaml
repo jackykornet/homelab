@@ -23,11 +23,13 @@ spec:
           ports:
             - containerPort: 9097
 
-          envFrom:
-            #- configMapRef:
-            #   name: linkding-configmap
-            - secretRef:
-                name: mealie-container-env
+          environment:
+            # Set Backend ENV Variables Here
+            ALLOW_SIGNUP: "false"
+            PUID: 1000
+            PGID: 1000
+            TZ: Europe/Amsterdam
+            BASE_URL: https://mealie.yourdomain.com
 
           securityContext:
             allowPrivilegeEscalation: false

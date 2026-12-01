@@ -3,6 +3,5 @@ kind: Kustomization
 namespace: mealie
 resources:
   - ../../base/mealie/
-  - mealie-container-env.yaml
   - cloudflare-secret.yaml
   - cloudflare.yaml
