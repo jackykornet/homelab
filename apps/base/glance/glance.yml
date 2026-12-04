@@ -28,7 +28,6 @@ pages:
                 icon: sh:zabbix
               - title: HestiaCP
                 url: https://vps-e234faf0.vps.ovh.net/
-                # icon: si:gitea
               - title: Blog Website
                 url: https://blog.tenrok.nl
               - title: Homepage
@@ -51,10 +50,6 @@ pages:
                 links:
                   - title: Arenella-ict
                     url: https://www.arenella-ict.com/listing
-                  - title: Prime Video
-                    url: https://www.primevideo.com/
-                  - title: Disney+
-                    url: https://www.disneyplus.com/
 
               - title: Learning
                 links:
@@ -80,3 +75,145 @@ pages:
                 title: Tweakers
               - url: https://feeds.ncsc.nl/nieuws.rss
                 title: NCSC News
+  - name: Newspaper
+    width: wide
+    columns:
+      - size: small            # "Today" box
+        widgets:
+          - type: calendar
+            first-day-of-week: monday
+          - type: weather
+            location: Deventer, Netherlands
+            units: metric
+            hour-format: 24h
+          - type: weather
+            location: Altea, Spain
+            units: metric
+            hour-format: 24h
+          - type: markets
+            markets:
+              - { symbol: SPY, name: S&P 500 }
+              - { symbol: EURUSD=X, name: EUR/USD }
+              - { symbol: BTC-USD, name: Bitcoin }
+
+      - size: full             # front page
+        widgets:
+          - type: rss
+            title: Voorpagina (NOS)
+            style: horizontal-cards-2
+            limit: 6
+            cache: 30m
+            feeds:
+              - url: https://feeds.nos.nl/nosnieuwsalgemeen
+                title: NOS
+
+          # Netherlands: left-leaning | right-leaning
+          - type: split-column
+            max-columns: 2
+            widgets:
+              - type: rss
+                title: Nederland · Links (Volkskrant, Trouw)
+                style: detailed-list
+                limit: 8
+                cache: 30m
+                feeds:
+                  - url: https://www.volkskrant.nl/voorpagina/rss.xml
+                    title: Volkskrant
+                  - url: https://www.trouw.nl/voorpagina/rss.xml
+                    title: Trouw
+              - type: rss
+                title: Nederland · Rechts (Telegraaf, EW)
+                style: detailed-list
+                limit: 8
+                cache: 30m
+                feeds:
+                  - url: https://www.telegraaf.nl/rss
+                    title: Telegraaf
+                  - url: https://www.ewmagazine.nl/feed/
+                    title: EW
+
+          # Spain: left-leaning | right-leaning
+          - type: split-column
+            max-columns: 2
+            widgets:
+              - type: rss
+                title: España · Izquierda (El País, elDiario.es)
+                style: detailed-list
+                limit: 8
+                cache: 30m
+                feeds:
+                  - url: https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada
+                    title: El País
+                  - url: https://www.eldiario.es/rss/
+                    title: elDiario.es
+              - type: rss
+                title: España · Derecha (El Mundo, ABC)
+                style: detailed-list
+                limit: 8
+                cache: 30m
+                feeds:
+                  - url: https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml
+                    title: El Mundo
+                  - url: https://www.abc.es/rss/2.0/portada/
+                    title: ABC
+
+          # Tech
+          - type: split-column
+            max-columns: 2
+            widgets:
+              - type: rss
+                title: Tech
+                style: detailed-list
+                limit: 8
+                cache: 1h
+                feeds:
+                  - url: https://tweakers.net/feeds/nieuws.xml
+                    title: Tweakers
+                  - url: https://feeds.arstechnica.com/arstechnica/index
+                    title: Ars Technica
+                  - url: https://www.theverge.com/rss/index.xml
+                    title: The Verge
+              - type: rss
+                title: DevOps & Cloud
+                style: detailed-list
+                limit: 8
+                cache: 1h
+                feeds:
+                  - url: https://kubernetes.io/feed.xml
+                    title: Kubernetes
+                  - url: https://www.cncf.io/feed/
+                    title: CNCF
+                  - url: https://www.theregister.com/headlines.atom
+                    title: The Register
+
+      - size: small            # local news + short items
+        widgets:
+          - type: rss
+            title: Deventer
+            style: vertical-list
+            limit: 10
+            cache: 1h
+            feeds:
+              - url: https://www.destentor.nl/deventer/rss.xml
+                title: De Stentor
+              - url: https://news.google.com/rss/search?q=Deventer&hl=nl&gl=NL&ceid=NL:nl
+                title: Google News
+
+          - type: rss
+            title: Altea & Costa Blanca
+            style: vertical-list
+            limit: 10
+            cache: 1h
+            feeds:
+              - url: https://news.google.com/rss/search?q=Altea+Alicante&hl=es&gl=ES&ceid=ES:es
+                title: Google News
+              - url: https://www.theolivepress.es/feed/
+                title: Olive Press (EN)
+
+          - type: rss
+            title: Security
+            style: vertical-list
+            feeds:
+              - url: https://advisories.ncsc.nl/rss/advisories
+          - type: hacker-news
+            limit: 10
