@@ -23,7 +23,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: reactive-resume
-          image: ghcr.io/reactive-resume/reactive-resume:v6.1.0
+          image: ghcr.io/reactive-resume/reactive-resume:v6.1.2
           imagePullPolicy: Always
           ports:
             - name: http
