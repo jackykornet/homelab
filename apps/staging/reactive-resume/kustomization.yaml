@@ -5,5 +5,5 @@ resources:
   - ../../base/reactive-resume
   - cloudflare.yaml
   - cloudflare-secret.yaml
-  - secret.sops.yaml
+  - secret.yaml
 
