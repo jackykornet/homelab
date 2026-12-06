@@ -17,7 +17,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: app
-          image: ghcr.io/amruthpillai/reactive-resume:<pinned-tag>
+          image: ghcr.io/amruthpillai/reactive-resume:v6.1.2
           ports:
             - containerPort: 3000
           env:
