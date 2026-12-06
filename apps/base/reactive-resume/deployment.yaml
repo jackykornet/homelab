@@ -23,6 +23,8 @@ spec:
           env:
             - name: APP_URL
               value: https://resume.tenrokhomelab.org
+            - name: FLAG_DISABLE_SIGNUPS                # disable signups for the app
+              value: false
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
