@@ -32,12 +32,6 @@ spec:
           volumeMounts:
             - name: monica-data
               mountPath: /var/www/html/storage
-          readinessProbe:
-            httpGet:
-              path: /
-              port: http
-            initialDelaySeconds: 20
-            periodSeconds: 10
           resources:
             requests:
               cpu: 100m
