@@ -7,7 +7,7 @@ spec:
   chart:
     spec:
       chart: mysql-operator
-      version: "26.10.0"
+      version: "2.3.2"
       sourceRef:
         kind: HelmRepository
         name: mysql-operator
