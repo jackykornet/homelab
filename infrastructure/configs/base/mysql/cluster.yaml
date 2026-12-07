@@ -15,3 +15,6 @@ spec:
     resources:
       requests:
         storage: 20Gi
+  mycnf: |              # enable invisible primary key generation for MySQL 8.0.29+ needed for monica v4
+    [mysqld]
+    sql_generate_invisible_primary_key=ON
