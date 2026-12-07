@@ -48,3 +48,13 @@ spec:
         - name: monica-data
           persistentVolumeClaim:
             claimName: monica-data-pvc
+      readinessProbe:
+        tcpSocket:
+          port: http
+        initialDelaySeconds: 10
+        periodSeconds: 10
+      livenessProbe:
+        tcpSocket:
+          port: http
+        initialDelaySeconds: 60
+        periodSeconds: 20
