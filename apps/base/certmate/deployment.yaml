@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: certmate
-          image: fabriziosalmi/certmate:v2.62.0
+          image: fabriziosalmi/certmate:v2.63.0
           ports:
             - containerPort: 8000
           env:
