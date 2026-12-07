@@ -3,6 +3,6 @@ kind: Kustomization
 namespace: monica
 resources:
   - ../../base/monica/
-  - cloudflare-secret.yaml
-  - cloudflare.yaml
+  #- cloudflare-secret.yaml
+  #- cloudflare.yaml
   - monica-container-env.yaml
