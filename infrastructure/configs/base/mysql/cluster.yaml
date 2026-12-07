@@ -1,0 +1,17 @@
+apiVersion: mysql.oracle.com/v2
+kind: InnoDBCluster
+metadata:
+  name: mysql-shared
+  namespace: databases
+spec:
+  secretName: mysql-root-credentials
+  tlsUseSelfSigned: true
+  instances: 1          # 3 for real HA on a multi-node cluster
+  router:
+    instances: 1
+  datadirVolumeClaimTemplate:
+    storageClassName: local-path
+    accessModes: [ReadWriteOnce]
+    resources:
+      requests:
+        storage: 20Gi

@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mysql-user-monica
+  annotations:
+    kustomize.toolkit.fluxcd.io/force: enabled
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: mysql
+          image: mysql:8.4
+          envFrom:
+            - secretRef: { name: mysql-root-credentials }
+            - secretRef: { name: mysql-app-passwords }
+          command: ["sh", "-c"]
+          args:
+            - |
+              mysql -h mysql-shared -u "$rootUser" -p"$rootPassword" <<SQL
+              CREATE DATABASE IF NOT EXISTS monica;
+              CREATE USER IF NOT EXISTS 'monica'@'%' IDENTIFIED BY '${MONICA_PASSWORD}';
+              ALTER USER 'monica'@'%' IDENTIFIED BY '${MONICA_PASSWORD}';
+              GRANT ALL PRIVILEGES ON monica.* TO 'monica'@'%';
+              SQL
