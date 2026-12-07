@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: monica
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: monica.tenrokhomelab.org
+      http:
+        paths:
+          - backend:
+              service:
+                name: monica
+                port:
+                  number: 9098
+            path: /
+            pathType: Prefix

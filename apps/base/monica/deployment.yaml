@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: monica
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: monica
+  template:
+    metadata:
+      labels:
+        app: monica
+    spec:
+      # securityContext:
+      #   fsGroup: 1000 # www-data group ID
+      #   runAsUser: 1000 # www-data user ID
+      #   runAsGroup: 1000 # www-data group ID
+
+      containers:
+        - name: monica
+          image: monica:5.0-apache
+          ports:
+            - containerPort: 8080
+
+          envFrom:
+            - secretRef:
+                name: monica-container-env
+
+          securityContext:
+            allowPrivilegeEscalation: false
+
+          volumeMounts:
+            - name: monica-data
+              mountPath: /app/data
+      volumes:
+        - name: monica-data
+          persistentVolumeClaim:
+            claimName: monica-data-pvc
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: monica
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: monica
+  template:
+    metadata:
+      labels:
+        app: monica
+    spec:
+      securityContext:
+        fsGroup: 33       # www-data in the Debian image
+        runAsUser: 33     # www-data user ID
+        runAsGroup: 33    # www-data group ID
+      containers:
+        - name: monica
+          image: monica:4.1.2-apache
+          ports:
+            - name: http
+              containerPort: 80
+          envFrom:
+            - secretRef:
+                name: monica-container-env
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - name: monica-data
+              mountPath: /var/www/html/storage
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: monica-data
+          persistentVolumeClaim:
+            claimName: monica-data-pvc
