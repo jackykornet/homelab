@@ -20,12 +20,12 @@ spec:
             - name: mysql
               containerPort: 3306
           env:
+            - name: MARIADB_DATABASE
+              envFrom:
+                configMapRef: { name: monica-config, key: DB_DATABASE }
             - name: MARIADB_ROOT_PASSWORD
               valueFrom:
                 secretKeyRef: { name: monica-credentials, key: MARIADB_ROOT_PASSWORD }
-            - name: MARIADB_DATABASE
-              valueFrom:
-                secretKeyRef: { name: monica-credentials, key: DB_DATABASE }
             - name: MARIADB_USER
               valueFrom:
                 secretKeyRef: { name: monica-credentials, key: DB_USERNAME }
