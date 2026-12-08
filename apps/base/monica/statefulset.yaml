@@ -25,13 +25,13 @@ spec:
                 secretKeyRef: { name: monica-mariadb, key: MARIADB_ROOT_PASSWORD }
             - name: MARIADB_DATABASE
               valueFrom:
-                secretKeyRef: { name: monica-container-env, key: DB_DATABASE }
+                configMapKeyRef: { name: monica-config, key: DB_DATABASE }
             - name: MARIADB_USER
               valueFrom:
-                secretKeyRef: { name: monica-container-env, key: DB_USERNAME }
+                secretKeyRef: { name: monica-credentials, key: DB_USERNAME }
             - name: MARIADB_PASSWORD
               valueFrom:
-                secretKeyRef: { name: monica-container-env, key: DB_PASSWORD }
+                secretKeyRef: { name: monica-credentials, key: DB_PASSWORD }
           args:
             - --character-set-server=utf8mb4
             - --collation-server=utf8mb4_unicode_ci

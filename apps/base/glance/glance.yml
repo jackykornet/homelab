@@ -1,7 +1,7 @@
 pages:
   - name: Startpage
     width: slim
-    hide-desktop-navigation: true
+    hide-desktop-navigation: false
     center-vertically: true
     columns:
       - size: full
@@ -18,6 +18,13 @@ pages:
 
           - type: search
             autofocus: true
+            providers:
+              - name: Kagi
+                url: https://kagi.com/search?q={query}&token=mel4voW_CQY2SKylxWBqyZpK2-WGx33WLy38SR8AZoM.dCcScQSEvrK2E8etfYsSQi430WSCdOdUBlb8EpEAKes&q=
+                icon: sh:kagi
+              - name: Google
+                url: https://www.google.com/search?q={query}
+                icon: sh:google
 
           - type: monitor
             cache: 1m
@@ -50,6 +57,19 @@ pages:
                 links:
                   - title: Arenella-ict
                     url: https://www.arenella-ict.com/listing
+
+              - title: Homelab
+                links:
+                  - title: Certmate
+                    url: https://certmate.tenrokhomelab.org
+                  - title: Linkding
+                    url: https://linkding.tenrokhomelab.org
+                  - title: Mealie
+                    url: https://mealie.tenrokhomelab.org
+                  - title: Monica
+                    url: https://monica.tenrokhomelab.org
+                  - title: Resume
+                    url: https://resume.tenrokhomelab.org
 
               - title: Learning
                 links:
