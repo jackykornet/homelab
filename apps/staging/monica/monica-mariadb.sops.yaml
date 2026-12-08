@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: monica-mariadb
+    namespace: monica
+type: Opaque
+stringData:
+    MARIADB_ROOT_PASSWORD: ENC[AES256_GCM,data:TpBE8ME/rpshfHaoTGE9m3C69nzDowKha58k/yM=,iv:pQZpcOQAYN1Ewcmg6R8AnIEo0xXJqN2VjAHaPjGLV+M=,tag:H8SkPgy1MfIwXvKO+3tYcw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB3SDdmSlpqckNrRDAxbVNp
+            NFFuMDlVSC9EU1grQmxsUDNCVzhmVE9yVlZzCldEcEc1WXp5dVZ1bGtCQms0bzBF
+            T2dyTkdNQWE3aXdrdVZmMjlUVmRtNlkKLS0tIGhTd01GV05oaGMyUWdRajVGZnRu
+            SStadUgwUnhab05TSExYRjlkUmcvNHMKSW2TfrBqNj3jwhyEEJ7JrBtlc8WTuVm8
+            W13646CRtciXyeQZN/G4q15DgsAoTdGQ+Gv/DFS3j+qMQd6bkiuoSw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1df6memv9rvsn88js6qp37kpkfywr7dnu5hnqlz67usknzrnewssstcsl7n
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-08T09:40:16Z"
+    mac: ENC[AES256_GCM,data:ZKgpbK1kQzEXeaOdzWkr0mdKZlssbU3aCwm3H6WVvFwqNW13t8ARYNik+MqWgIbLFqPn5gSayzei5jpNcqdF1TQC1mB8TGdc5WnMJtwz0WZ3Zkn1EdNDR1xalgxvXeJcY1jgWH7ZZhEIQa4VZsfM7OM00AdDL2q8jwB7DvAazvY=,iv:X6n/4yyZTW3vfHnH+uIgnuX6CQAgg//7FflbKjtOWYQ=,tag:9eQU+HpL2Tk0ID17UnMPkg==,type:str]
+    version: 3.13.3
