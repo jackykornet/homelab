@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: monica-mariadb
+spec:
+  serviceName: monica-mariadb
+  replicas: 1
+  selector:
+    matchLabels:
+      app: monica-mariadb
+  template:
+    metadata:
+      labels:
+        app: monica-mariadb
+    spec:
+      containers:
+        - name: mariadb
+          image: mariadb:11.4
+          ports:
+            - name: mysql
+              containerPort: 3306
+          env:
+            - name: MARIADB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: monica-mariadb, key: MARIADB_ROOT_PASSWORD }
+            - name: MARIADB_DATABASE
+              valueFrom:
+                secretKeyRef: { name: monica-container-env, key: DB_DATABASE }
+            - name: MARIADB_USER
+              valueFrom:
+                secretKeyRef: { name: monica-container-env, key: DB_USERNAME }
+            - name: MARIADB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: monica-container-env, key: DB_PASSWORD }
+          args:
+            - --character-set-server=utf8mb4
+            - --collation-server=utf8mb4_unicode_ci
+          readinessProbe:
+            exec:
+              command: ["healthcheck.sh", "--connect", "--innodb_initialized"]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            exec:
+              command: ["healthcheck.sh", "--connect"]
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 5Gi

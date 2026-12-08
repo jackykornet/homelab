@@ -15,9 +15,7 @@ spec:
         app: monica
     spec:
       securityContext:
-        fsGroup: 33       # www-data in the Debian image
-        # runAsUser: 33     # www-data user ID
-        # runAsGroup: 33    # www-data group ID
+        fsGroup: 33       # www-data
       containers:
         - name: monica
           image: monica:4.1.2-apache
@@ -25,8 +23,10 @@ spec:
             - name: http
               containerPort: 80
           envFrom:
+            - configMapRef:
+                name: monica-config
             - secretRef:
-                name: monica-container-env
+                name: monica-credentials
           securityContext:
             allowPrivilegeEscalation: false
           volumeMounts:
@@ -48,6 +48,19 @@ spec:
               port: http
             initialDelaySeconds: 60
             periodSeconds: 20
+        - name: cron
+          image: monica:4.1.2-apache   # same tag as above
+          command: ["cron.sh"]
+          envFrom:
+            - configMapRef:
+                name: monica-config
+            - secretRef:
+                name: monica-credentials
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - name: monica-data
+              mountPath: /var/www/html/storage
       volumes:
         - name: monica-data
           persistentVolumeClaim:
