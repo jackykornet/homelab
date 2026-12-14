@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: actual
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: actual
+  template:
+    metadata:
+      labels:
+        app: actual
+    spec:
+      # securityContext:
+      #   fsGroup: 33       # www-data
+      containers:
+        - name: actual
+          image: actualbudget/actual-server:26.12.0-alpine
+          ports:
+            - name: http
+              containerPort: 5006
+          # envFrom:
+          #   - configMapRef:
+          #       name: actual-config
+          #   - secretRef:
+          #       name: actual-credentials
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - name: actual-data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 60
+            periodSeconds: 20
+      volumes:
+        - name: actual-data
+          persistentVolumeClaim:
+            claimName: actual-data-pvc

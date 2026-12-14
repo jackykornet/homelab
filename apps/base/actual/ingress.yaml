@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: actual
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: actual.tenrokhomelab.org
+      http:
+        paths:
+          - backend:
+              service:
+                name: actual
+                port:
+                  number: 9099
+            path: /
+            pathType: Prefix
