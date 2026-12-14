@@ -70,6 +70,8 @@ pages:
                     url: https://monica.tenrokhomelab.org
                   - title: Resume
                     url: https://resume.tenrokhomelab.org
+                  - title: Actual
+                    url: https://actual.tenrokhomelab.org
 
               - title: Learning
                 links:
