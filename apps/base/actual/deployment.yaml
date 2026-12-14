@@ -22,9 +22,9 @@ spec:
           ports:
             - name: http
               containerPort: 5006
-          # envFrom:
-          #   - configMapRef:
-          #       name: actual-config
+          envFrom:
+            - configMapRef:
+                name: actual-config
           #   - secretRef:
           #       name: actual-credentials
           securityContext:

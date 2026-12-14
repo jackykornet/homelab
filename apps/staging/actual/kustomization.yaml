@@ -5,3 +5,4 @@ resources:
   - ../../base/actual/
   - cloudflare-secret.yaml
   - cloudflare.yaml
+  - configmap.yaml
