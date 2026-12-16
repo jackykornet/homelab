@@ -18,7 +18,7 @@ spec:
         fsGroup: 33       # www-data
       containers:
         - name: monica
-          image: monica:4.1.2-apache
+          image: monica:6.0.0-apache
           ports:
             - name: http
               containerPort: 80
@@ -49,7 +49,7 @@ spec:
             initialDelaySeconds: 60
             periodSeconds: 20
         - name: cron
-          image: monica:4.1.2-apache   # same tag as above
+          image: monica:6.0.0-apache   # same tag as above
           command: ["cron.sh"]
           envFrom:
             - configMapRef:
